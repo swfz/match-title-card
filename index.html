@@ -138,7 +138,7 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
     <button type="button" class="sec" id="clear">リセット</button>
    </div>
    <div>
-    <p class="note" style="margin-bottom:4px">保存先の名前（QRコードにも同じ内容が入ります）</p>
+    <p class="note" style="margin-bottom:4px">保存先のフォルダ名（QRコードにも同じ内容が入ります）</p>
     <div class="fn"><code id="fname"></code><button type="button" class="sec" id="copy">コピー</button></div>
     <p class="note" id="copied" aria-live="polite"></p>
    </div>
@@ -149,7 +149,7 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
   <li>撮影開始の直後に2〜3秒カードを映すと、その1コマがサムネになります。</li>
   <li>画面の向きをロックしたままでも、全画面は横向きで出ます。スマホを横にして映してください。上下が逆なら「上下を反転」を押すと次からもその向きになります。</li>
   <li>画面の明るさを最大にすると、屋外でもはっきり映ります。</li>
-  <li>後半の撮影前は「前後半」を後半に。試合後はスコアを入れたカードを映すか写真に撮っておくと、変換のときにファイル名へスコアが入ります。</li>
+  <li>後半の撮影前は「前後半」を後半に。試合後はスコアを入れたカードを映すか写真に撮っておくと、変換のときにフォルダ名へスコアが入ります。</li>
  </ul>
 </main>
 <button class="exit" id="exit" type="button">戻る</button>
@@ -181,8 +181,8 @@ function render(){
  set('vTeam',v.team);set('vOpp',v.opp||'対戦相手');
  set('vHalf',v.half);set('vScore',v.score);set('vVenue',v.venue);
  el('vX').classList.remove('hide');
- const base=(v.date||'日付')+'_'+(v.comp||'')+'vs'+(v.opp||'相手');
- el('fname').textContent='フォルダ: '+base+'\nファイル: '+base+(v.score||'')+'_01.mp4';
+ const base=(v.date||'日付')+' '+(v.comp||'')+'vs'+(v.opp||'相手');
+ el('fname').textContent=base+(v.score||'');
  const useqr=el('useqr').checked&&typeof qrcode==='function';
  el('card').classList.toggle('noqr',!useqr);el('qr').classList.toggle('hide',!useqr);
  if(useqr){try{const q=qrcode(0,'M');q.addData('TC1:'+b64u(base+'|'+(v.score||'')));q.make();el('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(e){el('qr').classList.add('hide');el('card').classList.add('noqr')}}
