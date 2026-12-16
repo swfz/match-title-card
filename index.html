@@ -75,6 +75,7 @@ body.show .exit.on{opacity:1}
 form{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 label small{font-weight:400;color:var(--mut)}
+.sc{display:flex;align-items:center;gap:8px}.sc input{flex:1;min-width:0;text-align:center}.sc b{font-size:20px}
 input,select{font:16px "Noto Sans JP",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 input:focus,select:focus,button:focus-visible{outline:3px solid #2f74d8;outline-offset:1px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -129,7 +130,7 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
    <label>自チーム名 <small>任意。日付の横に小さく出ます</small><input id="team" placeholder="空欄でOK"></label>
    <div class="row">
     <label>会場 <small>任意</small><input id="venue" placeholder="空欄でOK"></label>
-    <label>スコア <small>任意</small><input id="score" placeholder="例: 1-0" inputmode="numeric"></label>
+    <label>スコア <small>任意。自チーム - 相手</small><span class="sc"><input id="sc1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="自" aria-label="自チームの得点"><b>-</b><input id="sc2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="相手" aria-label="相手の得点"></span><input id="score" type="hidden"></label>
    </div>
    <label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" id="useqr" style="width:22px;min-height:22px"> カードにQRコードを出す <small>変換時に名前を読み取る用</small></label>
    <div class="btns">
@@ -169,6 +170,9 @@ try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 let hist=Array.isArray(saved._comps)?saved._comps:[];
 for(const k of ids){el(k).value=(saved[k]??defaults[k]??'')}
 el('date').value=todayStr();
+function splitScore(){const m=el('score').value.match(/^(\d+)\D+(\d+)$/);el('sc1').value=m?m[1]:'';el('sc2').value=m?m[2]:''}
+splitScore();
+for(const k of ['sc1','sc2'])el(k).addEventListener('input',()=>{for(const j of ['sc1','sc2'])el(j).value=el(j).value.replace(/\D/g,'');const a=el('sc1').value,b=el('sc2').value;el('score').value=(a!==''&&b!=='')?a+'-'+b:'';render()});
 el('useqr').checked=saved._qr!==false;
 el('useqr').addEventListener('change',render);
 if(saved._flip)document.body.classList.add('flip');
@@ -191,10 +195,8 @@ function render(){
 }
 for(const k of ids){el(k).addEventListener('input',render);el(k).addEventListener('change',render)}
 el('comp').addEventListener('change',()=>{const c=el('comp').value.trim();if(c&&!hist.includes(c)){hist=[c,...hist].slice(0,8);renderList();render()}});
-el('today').onclick=()=>{el('date').value=todayStr();
-el('useqr').checked=saved._qr!==false;
-el('useqr').addEventListener('change',render);render()};
-el('clear').onclick=()=>{for(const k of ids)el(k).value=k==='date'?todayStr():'';render()};
+el('today').onclick=()=>{el('date').value=todayStr();render()};
+el('clear').onclick=()=>{for(const k of ids)el(k).value=k==='date'?todayStr():'';splitScore();render()};
 el('copy').onclick=()=>{navigator.clipboard.writeText(el('fname').textContent).then(()=>{el('copied').textContent='コピーしました'}).catch(()=>{el('copied').textContent='コピーできませんでした。長押しで選択してください'})};
 let t;
 function poke(){for(const b of [el('exit'),el('turn')])b.classList.add('on');clearTimeout(t);t=setTimeout(()=>{for(const b of [el('exit'),el('turn')])b.classList.remove('on')},2500)}
