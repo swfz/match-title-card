@@ -33,7 +33,7 @@ h1{font:400 clamp(24px,5vw,34px)/1.1 "Dela Gothic One","Noto Sans JP",sans-serif
 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2%;background:#fff}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3.2%;background:#fff}
 .ci{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3cqw 4cqw;gap:1.4cqw}
-.fit{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;white-space:nowrap}
+.fit{display:flex;flex-wrap:nowrap;align-items:center;justify-content:safe center;width:100%;white-space:nowrap}
 .fit>*{flex:none}
 .c-top{gap:2.4cqw}
 .c-date{font:900 7.5cqw/1 "Noto Sans JP",sans-serif;letter-spacing:.02em;text-shadow:0 .3cqw 1cqw #0006}
@@ -214,8 +214,10 @@ function fit(){
  for(const row of card.querySelectorAll('.fit')){
   const kids=[...row.children];
   for(const c of kids)c.style.fontSize=BASE[c.id]+'cqw';
-  const avail=row.clientWidth, w=row.scrollWidth;
-  if(w>avail){const f=avail/w*0.97;for(const c of kids)c.style.fontSize=(BASE[c.id]*f)+'cqw'}
+  const vis=kids.filter(c=>c.offsetWidth>0);
+  const gap=parseFloat(getComputedStyle(row).columnGap)||0;
+  const avail=row.clientWidth, w=vis.reduce((t,c)=>t+c.offsetWidth,0)+gap*Math.max(0,vis.length-1);
+  if(w>avail*0.98){const f=avail/w*0.95;for(const c of kids)c.style.fontSize=(BASE[c.id]*f)+'cqw'}
  }
 }
 new ResizeObserver(fit).observe(el('card'));
