@@ -36,20 +36,21 @@ h1{font:400 clamp(24px,5vw,34px)/1.1 "Dela Gothic One","Noto Sans JP",sans-serif
 .fit{display:flex;flex-wrap:nowrap;align-items:center;justify-content:safe center;width:100%;white-space:nowrap}
 .fit>*{flex:none}
 .c-top{gap:2.4cqw}
-.c-date{font:900 7.5cqw/1 "Noto Sans JP",sans-serif;letter-spacing:.02em;text-shadow:0 .3cqw 1cqw #0006}
-.c-comp{font:900 6.5cqw/1.1 "Noto Sans JP",sans-serif;background:var(--acc);color:var(--g2);padding:.8cqw 2.2cqw;border-radius:1cqw}
+.c-date{font:900 6.5cqw/1 "Noto Sans JP",sans-serif;letter-spacing:.02em;text-shadow:0 .3cqw 1cqw #0006}
+.c-comp{font:900 6cqw/1.1 "Noto Sans JP",sans-serif;background:var(--acc);color:var(--g2);padding:.8cqw 2.2cqw;border-radius:1cqw}
 .c-vs{gap:2.4cqw}
-.c-team{font:400 10cqw/1.1 "Dela Gothic One","Noto Sans JP",sans-serif;text-shadow:0 .4cqw 1.4cqw #0008;overflow-wrap:anywhere}
+.c-team{font:400 6cqw/1.1 "Dela Gothic One","Noto Sans JP",sans-serif;text-shadow:0 .4cqw 1.4cqw #0008;overflow-wrap:anywhere}
 .c-x{font:900 6cqw/1 "Noto Sans JP",sans-serif;color:var(--acc)}
-.c-opp{font:400 18cqw/1.05 "Dela Gothic One","Noto Sans JP",sans-serif;text-shadow:0 .5cqw 1.6cqw #0008;overflow-wrap:anywhere}
+.c-opp{font:400 21cqw/1.05 "Dela Gothic One","Noto Sans JP",sans-serif;text-shadow:0 .5cqw 1.6cqw #0008;overflow-wrap:anywhere}
 .c-bot{gap:2.4cqw;font:900 6cqw/1.2 "Noto Sans JP",sans-serif}
 .c-half{border:.5cqw solid #fff;padding:.5cqw 2cqw;border-radius:5cqw}
 .c-score{font:400 9cqw/1 "Dela Gothic One",sans-serif;background:#fff;color:var(--g2);padding:.6cqw 2.4cqw;border-radius:1cqw}
 .c-venue{opacity:.95}
 .hide{display:none!important}
-.qr{position:absolute;right:3cqw;top:50%;transform:translateY(-50%);width:20cqw;aspect-ratio:1;background:#fff;padding:.8cqw;border-radius:1cqw;z-index:2}
+.qr{position:absolute;right:3cqw;bottom:3.4cqw;width:18cqw;aspect-ratio:1;background:#fff;padding:.8cqw;border-radius:1cqw;z-index:2}
 .qr svg{width:100%;height:100%;display:block}
-.card:not(.noqr) .ci{padding-right:26cqw}
+.card:not(.noqr) .ci{padding:2.5cqw 4cqw 21.5cqw}
+.card:not(.noqr) .c-bot{position:absolute;left:4cqw;right:24cqw;bottom:3.4cqw;height:18cqw;width:auto}
 
 /* 全画面表示 */
 body.show{background:#000;overflow:hidden}
@@ -109,8 +110,8 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
     </svg>
     <div class="qr" id="qr" aria-hidden="true"></div>
     <div class="ci">
-     <div class="c-top fit"><span class="c-date" id="vDate"></span><span class="c-comp" id="vComp"></span></div>
-     <div class="c-vs fit"><span class="c-team" id="vTeam"></span><span class="c-x" id="vX">VS</span><span class="c-opp" id="vOpp"></span></div>
+     <div class="c-top fit"><span class="c-date" id="vDate"></span><span class="c-comp" id="vComp"></span><span class="c-team" id="vTeam"></span></div>
+     <div class="c-vs fit"><span class="c-x" id="vX">VS</span><span class="c-opp" id="vOpp"></span></div>
      <div class="c-bot fit"><span class="c-half" id="vHalf"></span><span class="c-score" id="vScore"></span><span class="c-venue" id="vVenue"></span></div>
     </div>
    </div>
@@ -125,7 +126,7 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
    <label>大会・試合の種類<input id="comp" list="compList" placeholder="例: 後期リーグ"></label>
    <datalist id="compList"></datalist>
    <label>対戦相手<input id="opp" placeholder="例: 開進三"></label>
-   <label>自チーム名 <small>空欄なら「VS 相手」だけ表示</small><input id="team" placeholder="空欄でOK"></label>
+   <label>自チーム名 <small>任意。日付の横に小さく出ます</small><input id="team" placeholder="空欄でOK"></label>
    <div class="row">
     <label>会場 <small>任意</small><input id="venue" placeholder="空欄でOK"></label>
     <label>スコア <small>任意</small><input id="score" placeholder="例: 1-0" inputmode="numeric"></label>
@@ -207,7 +208,7 @@ el('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.pre
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('pointermove',()=>{if(document.body.classList.contains('show'))poke()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('show')){/* keep card view; user can tap to exit */}});
-const BASE={vDate:7.5,vComp:6.5,vTeam:10,vX:6,vOpp:18,vHalf:6,vScore:9,vVenue:6};
+const BASE={vDate:6.5,vComp:6,vTeam:6,vX:6,vOpp:21,vHalf:6,vScore:9,vVenue:6};
 function fit(){
  const card=el('card');const cw=card.getBoundingClientRect().width;if(!cw)return;
  const k=parseFloat(getComputedStyle(card).width)/100;
