@@ -75,7 +75,7 @@ body.show .exit.on{opacity:1}
 form{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 label small{font-weight:400;color:var(--mut)}
-.sc{display:flex;align-items:center;gap:8px}.sc input{flex:1;min-width:0;text-align:center;width:auto}.sc b{font-size:20px}
+.sc{display:flex;align-items:center;gap:8px}.sc input{flex:1 1 0;min-width:3.5em;text-align:center;width:auto;font-size:20px}.sc b{font-size:20px}
 input,select{font:16px "Noto Sans JP",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 input:focus,select:focus,button:focus-visible{outline:3px solid #2f74d8;outline-offset:1px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -130,7 +130,7 @@ button{font:700 16px "Noto Sans JP",sans-serif;min-height:48px;padding:0 18px;bo
    <label>自チーム名 <small>任意。日付の横に小さく出ます</small><input id="team" placeholder="空欄でOK"></label>
    <div class="row">
     <label>会場 <small>任意</small><input id="venue" placeholder="空欄でOK"></label>
-    <label>スコア <small>任意。自チーム - 相手</small><span class="sc"><input id="sc1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="自" aria-label="自チームの得点"><b>-</b><input id="sc2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="相手" aria-label="相手の得点"><button type="button" class="sec" id="scReset" style="min-height:44px;padding:0 10px;font-size:14px;flex:none" aria-label="スコアをリセット">リセット</button></span><input id="score" type="hidden"></label>
+    <label style="grid-column:1/-1">スコア <small>任意。自チーム - 相手</small><span class="sc"><input id="sc1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="自" aria-label="自チームの得点"><b>-</b><input id="sc2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="相手" aria-label="相手の得点"><button type="button" class="sec" id="scReset" style="min-height:44px;padding:0 10px;font-size:14px;flex:none" aria-label="スコアをリセット">リセット</button></span><input id="score" type="hidden"></label>
    </div>
    <label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" id="useqr" style="width:22px;min-height:22px"> カードにQRコードを出す <small>変換時に名前を読み取る用</small></label>
    <div class="btns">
